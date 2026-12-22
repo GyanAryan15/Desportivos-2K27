@@ -1,0 +1,22 @@
+    <div data-board="3" data-screen-label="04 Artists" style="position:absolute;left:0;top:0;width:{{ bw }}px;container-type:inline-size;pointer-events:auto;background:#22408F;color:#EEE2C6;border:8px solid #1D1713">
+      <div style="display:flex;align-items:center;gap:16px;background:#1D1713;padding:12px 24px;font-weight:600;font-size:13px;letter-spacing:.16em;text-transform:uppercase"><span style="color:#F2C230">Stop 04</span><span>Pronite stage</span><span style="margin-left:auto;font-family:'Yatra One',cursive;font-size:24px;line-height:1;letter-spacing:0;text-transform:none;color:#F2C230">कलाकार</span></div>
+      <div class="pa">
+        <div class="pa-beams" aria-hidden="true"><i></i><i></i><i></i></div>
+        <div class="pa-head">
+          <h2 class="pa-h">Our past <span>artists</span></h2>
+          <p class="pa-p">Over the years, our stage has witnessed electrifying performances by some of the most talented artists. Each act left the crowd wanting more. Here’s a glimpse of the stars who made the night unforgettable.</p>
+        </div>
+        <div class="pa-grid">
+          <sc-for list="{{ artists }}" as="a" hint-placeholder-count="3">
+            <article class="pa-card" onMouseMove="{{ artMove }}" onMouseLeave="{{ artLeave }}">
+              <div class="pa-in">
+                <div class="pa-photo" style="background:{{ a.tint }}"><sc-if value="{{ a.img }}" hint-placeholder-val="{{ true }}"><img src="{{ a.img }}" alt="{{ a.name }}"></sc-if><sc-if value="{{ a.noImg }}" hint-placeholder-val="{{ false }}"><span class="pa-ph"><b>{{ a.ini }}</b><small>Photo coming soon</small></span></sc-if></div>
+                <span class="pa-no">{{ a.no }}</span>
+                <span class="pa-star" aria-hidden="true">✦</span>
+                <div class="pa-band"><span class="pa-live">Live at Desportivos Pronite</span><span class="pa-name">{{ a.name }}</span></div>
+              </div>
+            </article>
+          </sc-for>
+        </div>
+      </div>
+    </div>

@@ -1,0 +1,312 @@
+[
+  {
+    "id": "sports-council",
+    "label": "Sports Council",
+    "icon": "img/flame_ues2dp.webp",
+    "members": [
+      {
+        "name": "Kartik Arora",
+        "role": "GENERAL SECRETARY",
+        "img": "img/kartik.webp",
+        "insta": "https://www.instagram.com/kartik_arora926/"
+      },
+      {
+        "name": "Elakshi Ojha",
+        "role": "ASSOCIATE GENERAL SECRETARY",
+        "img": "img/elakshi.webp",
+        "insta": "https://www.instagram.com/elakshiojha/"
+      },
+      {
+        "name": "Aaryan Vijay",
+        "role": "FINANCE CONVENOR",
+        "img": "",
+        "insta": "https://www.instagram.com/_aaryanvijay/"
+      }
+    ],
+    "footer": []
+  },
+  {
+    "id": "fest-heads",
+    "label": "Fest Heads",
+    "icon": "img/crown_kgyhfo.webp",
+    "members": [
+      {
+        "name": "Janmesh Patil",
+        "role": "FEST HEAD",
+        "img": "img/janmesh.webp",
+        "insta": "https://www.instagram.com/janmeshhhhh/"
+      },
+      {
+        "name": "Saurav Singh",
+        "role": "FEST HEAD",
+        "img": "img/saurav.webp",
+        "insta": "https://www.instagram.com/saurav.singh_777/"
+      }
+    ],
+    "footer": []
+  },
+  {
+    "id": "creative",
+    "label": "Creative Team",
+    "icon": "img/bulb_icd58v.webp",
+    "members": [
+      {
+        "name": "Amritanshu Kumar Shandilya",
+        "role": "CREATIVE HEAD",
+        "img": "img/image_usmopj.webp",
+        "insta": "https://www.instagram.com/gupta_akshat._"
+      },
+      {
+        "name": "Gyan Aryan",
+        "role": "CREATIVE HEAD",
+        "img": "img/image_rzuzwn.webp",
+        "insta": "https://www.instagram.com/singh.eeshan73"
+      },
+      {
+        "name": "Vedha Sinkar",
+        "role": "CREATIVE TEAM",
+        "img": "img/image_sfsgy3.webp",
+        "insta": "https://www.instagram.com/akshattyagi07"
+      },
+      {
+        "name": "Aditya Prakash",
+        "role": "CREATIVE HEAD",
+        "img": "img/image_zzgxvm.webp",
+        "insta": "https://www.instagram.com/yajan_vyas"
+      },
+      {
+        "name": "Tanay Singhvi",
+        "role": "CONTENT HEAD",
+        "img": "img/image_y8kexv.webp",
+        "insta": "https://www.instagram.com/vijay_reigns_18"
+      },
+      {
+        "name": "Parth Pandey",
+        "role": "CREATIVE HEAD",
+        "img": "img/image_mqlhym.webp",
+        "insta": "https://www.instagram.com/_dhairya_o7/"
+      }
+    ],
+    "footer": []
+  },
+  {
+    "id": "sponsorship",
+    "label": "Sponsorship",
+    "icon": "img/shield_bd1g64.webp",
+    "members": [
+      {
+        "name": "Kush Asawa",
+        "role": "SPONSOR HEAD",
+        "img": "img/image_repl36.webp",
+        "insta": "https://www.instagram.com/pulkitpareek45"
+      },
+      {
+        "name": "Vatsal Jain",
+        "role": "SPONSOR HEAD",
+        "img": "img/image_hxl5r7.webp",
+        "insta": "https://www.instagram.com/nalin_chandola"
+      },
+      {
+        "name": "Arnim Aggarwal",
+        "role": "SPONSOR HEAD",
+        "img": "img/image_cjtx0n.webp",
+        "insta": "https://www.instagram.com/aniket.pratap.s"
+      },
+      {
+        "name": "Somay Agarwal",
+        "role": "SPONSOR HEAD",
+        "img": "img/image_x0zq6f.webp",
+        "insta": "https://www.instagram.com/parth_pandey17"
+      },
+      {
+        "name": "Tanish gupta",
+        "role": "SPONSOR HEAD",
+        "img": "img/image_f9xocc.webp",
+        "insta": "https://www.instagram.com/karan.___.05"
+      }
+    ],
+    "footer": [
+      "Tanish gupta",
+      "Kartik arora",
+      "Ujjawal harlani",
+      "Navya Pratap Singh rajawat",
+      "Aryan sawlani",
+      "Rahul sanjay Mukhi",
+      "Aaryan vijay",
+      "Vatsal jain",
+      "Arnim agarwal",
+      "Ayan Sharma",
+      "Kartikeyan Bari",
+      "Avesh khan",
+      "Ish kakkar",
+      "Kush asawa",
+      "Garvit girdhar",
+      "Saurav Singh",
+      "Divyansh Shrivastava",
+      "Nilesh Bhardwaj",
+      "Yash Garg",
+      "Harsh agarwal",
+      "Somay Agarwal"
+    ]
+  },
+  {
+    "id": "pr",
+    "label": "Public Relations",
+    "icon": "img/megaphone_acyazl.webp",
+    "members": [
+      {
+        "name": "Vedant Dawd",
+        "role": "PR HEAD",
+        "img": "img/image_jxiqga.webp",
+        "insta": "https://www.instagram.com/_kartiksingh23_"
+      },
+      {
+        "name": "Yash Verma",
+        "role": "PR HEAD",
+        "img": "img/image_y2nsgq.webp",
+        "insta": "https://www.instagram.com/sabhay_thakkar_"
+      },
+      {
+        "name": "Ikshika Goyal",
+        "role": "PR HEAD",
+        "img": "img/image_dfkfze.webp",
+        "insta": "https://www.instagram.com/_hatim_2411_"
+      },
+      {
+        "name": "Gurkeerat Singh",
+        "role": "PR HEAD",
+        "img": "img/image_yf4pew.webp",
+        "insta": "https://www.instagram.com/kirtisinghal75"
+      }
+    ],
+    "footer": [
+      "Brajesh Kabra",
+      "Vedant Daud",
+      "Pranav Dumbre",
+      "Shlok Bhardwaj",
+      "Siddhesh Chintamani ",
+      "Janmesh Dabhade",
+      "Vidhi Chopra",
+      "Aditya Shrivastava",
+      "Alaukik Sharma",
+      "Dinakar Yarlagadda",
+      "Elakshi Ojha",
+      "Gurkeerat Singh",
+      "Ikshika Goyal",
+      "Ishant Mangal",
+      "Kushal Agrawal ",
+      "Nikhil Alwani",
+      "Pankaj Sharma",
+      "Panth Moradiya ",
+      "Prince Pandey",
+      "Sahadra Rana",
+      "Yash Verma",
+      "Arpit Sharma",
+      "Harsh Gupta",
+      "Sanchit Agrawal",
+      "Siddhant Agrawal"
+    ]
+  },
+  {
+    "id": "ui-ux-dev",
+    "label": "UI-UX & Development",
+    "icon": "img/code_yhprbd.webp",
+    "members": [
+      {
+        "name": "Gyan Aryan",
+        "role": "UI-UX & Development",
+        "img": "img/image_h68o7i.webp",
+        "insta": "https://www.instagram.com/gupta_akshat._"
+      },
+      {
+        "name": "Amritanshu Kumar Shandilya",
+        "role": "UI-UX & Development",
+        "img": "img/image_wj8i5j.webp",
+        "insta": "https://www.instagram.com/singh.eeshan73"
+      },
+      {
+        "name": "Aditya Prakash",
+        "role": "UI-UX & Development",
+        "img": "img/image_f0m37p.webp",
+        "insta": "https://www.instagram.com/pranshusaxena2"
+      }
+    ],
+    "footer": [
+      "Ujjawal Tyagi",
+      "Gyan Aryan",
+      "Vedha Sinkar",
+      "Tanay Singhvi",
+      "Aarush Bhattacharjee ",
+      "Amritanshu Kumar Shandilya",
+      "Kritika Jaisansaria",
+      "Aditya Prakash",
+      "Dishi Pandya",
+      "Vaibhav Tandon",
+      "Vanshita chotwani"
+    ]
+  },
+  {
+    "id": "event-management",
+    "label": "Event Management",
+    "icon": "img/calender_lhtvcf.webp",
+    "members": [
+      {
+        "name": "Akarsh Sharma",
+        "role": "EVENT MANAGEMENT HEAD",
+        "img": "img/image_zv755h.webp",
+        "insta": "https://www.instagram.com/_akarsh_24"
+      },
+      {
+        "name": "Aryan Dadhich",
+        "role": "EVENT MANAGEMENT HEAD",
+        "img": "img/image_jieaok.webp",
+        "insta": ""
+      }
+    ],
+    "footer": []
+  },
+  {
+    "id": "logistics-accomodation",
+    "label": "Logistics",
+    "icon": "img/home_w22u0h.webp",
+    "members": [
+      {
+        "name": "Yash Chhaparwal",
+        "role": "LOGISTIC HEAD",
+        "img": "img/image_dpl8ic.webp",
+        "insta": "https://www.instagram.com/chhaparwal.yash"
+      },
+      {
+        "name": "Kushank Garg",
+        "role": "LOGISTIC HEAD",
+        "img": "img/image_ut78z7.webp",
+        "insta": "https://www.instagram.com/kushgarg311"
+      },
+      {
+        "name": "Priyam Garg",
+        "role": "LOGISTIC HEAD",
+        "img": "img/image_nycrr4.webp",
+        "insta": "https://www.instagram.com/priyam___garg"
+      },
+      {
+        "name": "Bhavy Watts",
+        "role": "LOGISTIC HEAD",
+        "img": "img/image_wqmxtm.webp",
+        "insta": "https://www.instagram.com/bhaxvvya"
+      },
+      {
+        "name": "Rajat Gupta",
+        "role": "LOGISTIC HEAD",
+        "img": "img/image_mpouum.webp",
+        "insta": "https://www.instagram.com/rajatgupta9265"
+      },
+      {
+        "name": "Sai Phulari",
+        "role": "LOGISTIC HEAD",
+        "img": "img/image_lhdqsm.webp",
+        "insta": "https://www.instagram.com/saii_phulari"
+      }
+    ],
+    "footer": []
+  }
+]

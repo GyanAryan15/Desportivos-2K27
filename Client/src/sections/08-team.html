@@ -1,0 +1,61 @@
+    <div data-board="7" data-screen-label="08 Team" style="position:absolute;left:0;top:0;width:{{ bw }}px;container-type:inline-size;pointer-events:auto;background:#F2C230;border:8px solid #1D1713">
+      <div style="display:flex;align-items:center;gap:16px;background:#1D1713;color:#EEE2C6;padding:12px 24px;font-weight:600;font-size:13px;letter-spacing:.16em;text-transform:uppercase"><span style="color:#F2C230">Stop 08</span><span>The people behind it</span><span style="margin-left:auto;font-family:'Yatra One',cursive;font-size:24px;line-height:1;letter-spacing:0;text-transform:none;color:#F2C230">टोली</span></div>
+      <div class="tm">
+        <div class="tm-head">
+          <h2 class="tm-h">Our <span>team</span></h2>
+        </div>
+        <div class="tm-body">
+          <nav class="tm-nav" aria-label="Departments">
+            <sc-for list="{{ teamTabs }}" as="t" hint-placeholder-count="8">
+              <button type="button" class="tm-tab" onClick="{{ t.pick }}" aria-pressed="{{ t.on }}" style="background:{{ t.bg }};color:{{ t.fg }}">
+                <span class="tm-ico" style="background:{{ t.ibg }}"><img src="{{ t.icon }}" alt=""></span>
+                <span class="tm-tl">{{ t.label }}</span>
+              </button>
+            </sc-for>
+          </nav>
+          <section class="tm-panel" aria-live="polite">
+            <div class="tm-ph">
+              <span class="tm-pico"><img src="{{ tmIcon }}" alt=""></span>
+              <div><span class="tm-kick">Department {{ tmNo }} / {{ tmDeptCount }} · Desportivos 2K27</span><h3 class="tm-pt">{{ tmLabel }}</h3></div>
+            </div>
+            <sc-if value="{{ tmRevealed }}" hint-placeholder-val="{{ true }}">
+              <div class="tm-grid {{ tmMove }}">
+                <div class="tm-track" style="animation-duration:{{ tmDur }}">
+                <sc-for list="{{ teamLoop }}" as="m" hint-placeholder-count="2">
+                  <article class="tm-card {{ m.cls }}" style="animation-delay:{{ m.delay }}">
+                    <div class="tm-pic" style="background:{{ m.bg }}">
+                      <sc-if value="{{ m.img }}" hint-placeholder-val="{{ true }}">
+                        <img src="{{ m.img }}" alt="{{ m.name }}" loading="lazy">
+                      </sc-if>
+                      <sc-if value="{{ m.insta }}" hint-placeholder-val="{{ true }}">
+                        <a class="tm-ig" href="{{ m.insta }}" target="_blank" rel="noreferrer" aria-label="{{ m.name }} on Instagram"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="3" y="3" width="18" height="18" rx="5"></rect><circle cx="12" cy="12" r="4"></circle><circle cx="17.5" cy="6.5" r=".6" fill="currentColor"></circle></svg></a>
+                      </sc-if>
+                    </div>
+                    <div class="tm-info">
+                      <span class="tm-name">{{ m.name }}</span>
+                      <span class="tm-role">{{ m.role }}</span>
+                      <sc-if value="{{ m.tel }}" hint-placeholder-val="{{ true }}">
+                        <a class="tm-ph-link" href="{{ m.tel }}">{{ m.phone }}</a>
+                      </sc-if>
+                    </div>
+                  </article>
+                </sc-for>
+                </div>
+              </div>
+            </sc-if>
+            <sc-if value="{{ tmHidden }}" hint-placeholder-val="{{ false }}">
+              <div class="tm-soon" role="status" aria-label="{{ tmLabel }} revealing soon">
+                <span class="tm-soon-corners" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+                <span class="tm-soon-27" aria-hidden="true">27</span>
+                <div class="tm-soon-in">
+                  <span class="tm-soon-badge" aria-hidden="true"><i></i>{{ tmLabel }} · 2K27</span>
+                  <p class="tm-soon-title">Revealing <span>Soon</span></p>
+                  <span class="tm-soon-rule" aria-hidden="true"><b></b><em>✦</em><b></b></span>
+                  <p class="tm-soon-cap">The minds behind {{ tmLabel }} will be unveiled here shortly.</p>
+                </div>
+              </div>
+            </sc-if>
+          </section>
+        </div>
+      </div>
+    </div>

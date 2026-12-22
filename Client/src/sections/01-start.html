@@ -1,0 +1,35 @@
+    <div data-board="0" data-screen-label="01 Start" class="hero hp" style="position:absolute;left:0;top:0;width:{{ bw }}px;container-type:inline-size;pointer-events:auto;background:#C4321F;color:#F3E9D2;border:10px solid #F3E9D2;box-shadow:0 0 0 3px #1D1713,14px 14px 0 rgba(29,23,19,.3);overflow:hidden">
+      <div class="hp-paper" aria-hidden="true"></div>
+      <div class="hp-big" aria-hidden="true">27</div>
+      <div class="hp-micro"><span>Desportivos</span><em>@desportivos.lnmiit</em><span>LNMIIT Jaipur</span></div>
+      <div class="hp-grid">
+        <div class="hp-collage">
+          <div class="hp-seal">
+            <svg class="hp-ring" viewBox="0 0 200 200" aria-hidden="true">
+              <defs><path id="hpRingP" d="M100 100 m-87 0 a87 87 0 1 1 174 0 a87 87 0 1 1 -174 0"/></defs>
+              <circle cx="100" cy="100" r="98.5" fill="none" stroke="#F3E9D2" stroke-width="1"/>
+              <circle cx="100" cy="100" r="98.5" fill="none" stroke="#F2C230" stroke-width="3" stroke-dasharray="1.5 8.8"/>
+              <text font-family="'Instrument Sans',sans-serif" font-weight="700" font-size="9.5" fill="#F3E9D2"><textPath href="#hpRingP" textLength="540" lengthAdjust="spacing">THE ARENA AWAITS ✦ 29–31 JAN 2027 ✦ LNMIIT JAIPUR ✦ SPORTS · E-SPORTS · PRONITE ✦ </textPath></text>
+            </svg>
+            <div class="hp-disc" aria-hidden="true"></div>
+          </div>
+          <img class="hp-logo" src="assets/logo_unit_short_cream.png" alt="Desportivos">
+          <svg class="hp-pix" viewBox="0 0 11 11" aria-hidden="true" shape-rendering="crispEdges"><g fill="#F3E9D2"><rect x="5" y="0" width="1" height="11"/><rect x="0" y="5" width="11" height="1"/><rect x="4" y="3" width="3" height="5"/><rect x="3" y="4" width="5" height="3"/></g><g fill="#C4321F"><rect x="5" y="5" width="1" height="1"/></g></svg>
+        </div>
+        <div class="hp-side">
+          <p class="hp-kick">LNMIIT Jaipur presents</p>
+          <div class="hp-date">29–31<span>January 2027</span></div>
+          <div class="hp-stats">
+            <span class="hp-stk">Kick-off<br>in</span>
+            <div class="hp-strow">
+              <sc-for list="{{ countdown }}" as="c" hint-placeholder-count="4">
+                <div class="hp-st"><span class="hp-sv">{{ c.v }}</span><span class="hp-sl">{{ c.l }}</span></div>
+              </sc-for>
+            </div>
+          </div>
+          <div class="hp-ctas"><button onClick="{{ goRegister }}" class="hp-btn">Register now</button><button onClick="{{ goNext }}" class="hp-link">Start running ↓</button></div>
+        </div>
+      </div>
+      <div class="hp-head"><span class="hp-speed" aria-hidden="true"><i></i><i></i><i></i></span><h2>Rajasthan’s <mark>largest</mark> sports fest.</h2></div>
+      <div class="hp-micro hp-micro-b"><span>29 – 31 Jan 2027</span><em class="hp-hindi">खेल उत्सव</em><span>Sports ✦ E-Sports ✦ Pronite ✦ Food</span></div>
+    </div>

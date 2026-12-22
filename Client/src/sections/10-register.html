@@ -1,0 +1,168 @@
+    <div data-board="9" data-screen-label="10 Finish · Register" style="position:absolute;left:0;top:0;width:{{ bw }}px;container-type:inline-size;pointer-events:auto;background:#C4321F;color:#EEE2C6;border:8px solid #1D1713;box-shadow:0 0 0 8px #F2C230">
+      <div style="display:flex;align-items:center;gap:16px;background:#1D1713;padding:12px 24px;font-weight:600;font-size:13px;letter-spacing:.16em;text-transform:uppercase"><span style="color:#F2C230">Finish line</span><span>Form No. 27 · Participant entry</span><span style="margin-left:auto;font-family:'Yatra One',cursive;font-size:24px;line-height:1;letter-spacing:0;text-transform:none;color:#F2C230">पंजीकरण</span></div>
+      <div style="padding:clamp(20px,3cqw,36px);display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:28px 40px;align-items:stretch">
+        <div class="rg-l">
+          <div class="rg-flag" aria-hidden="true"></div>
+          <h2 style="margin:0;font-family:'Big Shoulders Display',sans-serif;font-weight:900;font-size:clamp(56px,9cqw,120px);line-height:.84;text-transform:uppercase">Register</h2>
+          <p style="margin:0;font-weight:600;font-size:15px;letter-spacing:.06em;text-transform:uppercase">29 – 31 Jan 2027 · LNMIIT Jaipur</p>
+          <p style="margin:0;font-weight:500;font-size:14px;line-height:1.45;max-width:38ch">You made it to the finish line. Fill in the form to enter Desportivos 27, and pick the sport or e-sport you want to play.</p>
+          <div class="rg-stats"><div><b>03</b><span>Days</span></div><div><b>{{ rulesCount }}</b><span>Sports</span></div><div><b>04</b><span>Arenas</span></div></div>
+          <div class="rg-help">
+            <span class="rg-hh">Stuck? Call a fest head</span>
+            <div class="rg-calls">
+              <a class="rg-call" href="tel:+917058609072"><b>Janmesh Patil</b><span>+91 70586 09072</span></a>
+              <a class="rg-call" href="tel:+919116067041"><b>Saurav Singh</b><span>+91 91160 67041</span></a>
+            </div>
+          </div>
+        </div>
+        <div class="rg-panel">
+          <div class="rg-modes" role="tablist" aria-label="Registration type">
+            <button type="button" role="tab" aria-selected="{{ isIndividual }}" class="rg-mode {{ indCls }}" onClick="{{ pickIndividual }}">
+              <span class="rg-mode-k">Mode 01</span>
+              <span class="rg-mode-t">Register Individually</span>
+            </button>
+            <button type="button" role="tab" aria-selected="{{ isTeam }}" class="rg-mode {{ teamCls }}" onClick="{{ pickTeam }}">
+              <span class="rg-mode-k">Mode 02</span>
+              <span class="rg-mode-t">Register as a Team</span>
+            </button>
+          </div>
+
+          <sc-if value="{{ isIndividual }}" hint-placeholder-val="{{ true }}">
+            <form onSubmit="{{ submit }}" class="rg-form">
+              <div class="rg-f" style="display:grid;gap:18px 24px;flex:1;align-content:space-between">
+                <sc-for list="{{ textFields }}" as="f" hint-placeholder-count="4">
+                  <label style="display:flex;flex-direction:column;gap:4px">
+                    <span style="font-weight:600;font-size:11px;letter-spacing:.16em;text-transform:uppercase">{{ f.label }}</span>
+                    <input name="{{ f.name }}" type="{{ f.type }}" value="{{ f.value }}" onChange="{{ onField }}" placeholder="{{ f.ph }}" style="background:transparent;border:none;border-bottom:2px solid #1D1713;padding:6px 0;font-weight:500;font-size:16px;color:#1D1713;outline:none;border-radius:0" style-focus="border-bottom-color:#C4321F">
+                  </label>
+                </sc-for>
+                <sc-for list="{{ selectFields }}" as="f" hint-placeholder-count="4">
+                  <label style="display:flex;flex-direction:column;gap:4px">
+                    <span style="font-weight:600;font-size:11px;letter-spacing:.16em;text-transform:uppercase">{{ f.label }}</span>
+                    <select name="{{ f.name }}" value="{{ f.value }}" onChange="{{ onField }}" disabled="{{ f.disabled }}" style="appearance:none;background:transparent;border:none;border-bottom:2px solid #1D1713;padding:6px 0;font-weight:500;font-size:16px;color:#1D1713;border-radius:0;cursor:pointer;outline:none" style-focus="border-bottom-color:#C4321F">
+                      <option value="">{{ f.ph }}</option>
+                      <sc-for list="{{ f.options }}" as="o" hint-placeholder-count="0"><option value="{{ o }}">{{ o }}</option></sc-for>
+                    </select>
+                  </label>
+                </sc-for>
+              </div>
+              <div style="display:flex;flex-wrap:wrap;align-items:center;gap:12px 20px">
+                <button type="submit" disabled="{{ sending }}" style="min-width:240px;display:flex;justify-content:space-between;gap:24px;background:#1D1713;color:#EEE2C6;border:none;padding:14px 20px;font-weight:700;font-size:13px;letter-spacing:.14em;text-transform:uppercase;cursor:pointer" style-hover="background:#C4321F"><span>{{ submitLabel }}</span><span>→</span></button>
+                <sc-if value="{{ statusMsg }}" hint-placeholder-val="{{ false }}"><span style="font-weight:600;font-size:13px;color:{{ statusColor }}">{{ statusMsg }}</span></sc-if>
+              </div>
+              <sc-if value="{{ indConfirmOn }}" hint-placeholder-val="{{ false }}">
+                <div class="rg-confirm {{ indConfirmCls }}" role="status" aria-live="polite">
+                  <div class="rg-confirm-top">
+                    <span class="rg-confirm-k">Registration HEX Code</span>
+                    <strong class="rg-confirm-hex">{{ indHex }}</strong>
+                  </div>
+                  <p class="rg-confirm-msg">{{ indConfirmMsg }}</p>
+                  <sc-if value="{{ indRetryOn }}" hint-placeholder-val="{{ false }}">
+                    <button type="button" class="rg-retry" onClick="{{ retryIndEmail }}" disabled="{{ sending }}">Retry confirmation email</button>
+                  </sc-if>
+                </div>
+              </sc-if>
+            </form>
+          </sc-if>
+
+          <sc-if value="{{ isTeam }}" hint-placeholder-val="{{ false }}">
+            <form onSubmit="{{ submitTeam }}" class="rg-form rg-team-form" novalidate>
+              <div class="rg-sec">
+                <div class="rg-sec-h">
+                  <span class="rg-sec-no">01</span>
+                  <span class="rg-sec-t">Group Leader Details</span>
+                  <span class="rg-sec-tag">Member #01 · Primary</span>
+                </div>
+                <div class="rg-f rg-grid">
+                  <sc-for list="{{ leaderTextFields }}" as="f" hint-placeholder-count="4">
+                    <label class="rg-field {{ f.errCls }}">
+                      <span class="rg-fl">{{ f.label }}</span>
+                      <input name="{{ f.name }}" type="{{ f.type }}" value="{{ f.value }}" onChange="{{ onTeamField }}" placeholder="{{ f.ph }}" class="rg-inp" required>
+                    </label>
+                  </sc-for>
+                  <sc-for list="{{ leaderLocFields }}" as="f" hint-placeholder-count="2">
+                    <label class="rg-field {{ f.errCls }}">
+                      <span class="rg-fl">{{ f.label }}</span>
+                      <select name="{{ f.name }}" value="{{ f.value }}" onChange="{{ onTeamField }}" disabled="{{ f.disabled }}" class="rg-inp rg-sel" required>
+                        <option value="">{{ f.ph }}</option>
+                        <sc-for list="{{ f.options }}" as="o" hint-placeholder-count="0"><option value="{{ o }}">{{ o }}</option></sc-for>
+                      </select>
+                    </label>
+                  </sc-for>
+                </div>
+              </div>
+
+              <div class="rg-sec">
+                <div class="rg-sec-h">
+                  <span class="rg-sec-no">02</span>
+                  <span class="rg-sec-t">Domain &amp; Sport</span>
+                  <span class="rg-sec-tag">Shared by entire team</span>
+                </div>
+                <div class="rg-f rg-grid">
+                  <sc-for list="{{ teamSportFields }}" as="f" hint-placeholder-count="2">
+                    <label class="rg-field {{ f.errCls }}">
+                      <span class="rg-fl">{{ f.label }}</span>
+                      <select name="{{ f.name }}" value="{{ f.value }}" onChange="{{ onTeamField }}" disabled="{{ f.disabled }}" class="rg-inp rg-sel" required>
+                        <option value="">{{ f.ph }}</option>
+                        <sc-for list="{{ f.options }}" as="o" hint-placeholder-count="0"><option value="{{ o }}">{{ o }}</option></sc-for>
+                      </select>
+                    </label>
+                  </sc-for>
+                </div>
+                <p class="rg-note">All members added below will automatically be registered for the same sport or game.</p>
+              </div>
+
+              <div class="rg-sec">
+                <div class="rg-sec-h">
+                  <span class="rg-sec-no">03</span>
+                  <span class="rg-sec-t">Team Members</span>
+                  <span class="rg-size-pill {{ teamMaxCls }}">Team Size: {{ teamSize }} / 20</span>
+                </div>
+                <p class="rg-note rg-college-note">{{ teamCollegeNote }}</p>
+                <div class="rg-members-list">
+                  <sc-for list="{{ teamMemberCards }}" as="m" hint-placeholder-count="1">
+                    <div class="rg-mrow {{ m.errCls }}">
+                      <span class="rg-mno">Member #{{ m.no }}</span>
+                      <input name="name" type="text" value="{{ m.name }}" onChange="{{ m.onField }}" placeholder="Member full name" aria-label="Member {{ m.no }} full name" class="rg-inp rg-minp" required>
+                      <button type="button" class="rg-rm" onClick="{{ m.remove }}" disabled="{{ m.cantRemove }}" aria-label="Remove member {{ m.no }}">Remove ✕</button>
+                    </div>
+                  </sc-for>
+                </div>
+                <div class="rg-mfoot">
+                  <sc-if value="{{ canAddMember }}" hint-placeholder-val="{{ true }}">
+                    <button type="button" class="rg-add" onClick="{{ addMember }}">+ Add Team Member</button>
+                  </sc-if>
+                  <sc-if value="{{ teamMaxed }}" hint-placeholder-val="{{ false }}">
+                    <span class="rg-max-note">Maximum team size reached (20 / 20)</span>
+                  </sc-if>
+                  <span class="rg-hint">{{ memberHint }}</span>
+                </div>
+              </div>
+
+              <div class="rg-submit-row">
+                <button type="submit" disabled="{{ teamSending }}" class="rg-submit"><span>{{ teamSubmitLabel }}</span><span>→</span></button>
+                <sc-if value="{{ teamStatusMsg }}" hint-placeholder-val="{{ false }}">
+                  <span class="rg-status" style="color:{{ teamStatusColor }}">{{ teamStatusMsg }}</span>
+                </sc-if>
+              </div>
+              <sc-if value="{{ teamConfirmOn }}" hint-placeholder-val="{{ false }}">
+                <div class="rg-confirm {{ teamConfirmCls }}" role="status" aria-live="polite">
+                  <div class="rg-confirm-top">
+                    <span class="rg-confirm-k">Team Registration HEX Code</span>
+                    <strong class="rg-confirm-hex">{{ teamHex }}</strong>
+                  </div>
+                  <p class="rg-confirm-msg">{{ teamConfirmMsg }}</p>
+                  <sc-if value="{{ teamRetryOn }}" hint-placeholder-val="{{ false }}">
+                    <button type="button" class="rg-retry" onClick="{{ retryTeamEmail }}" disabled="{{ teamSending }}">Retry confirmation email</button>
+                  </sc-if>
+                </div>
+              </sc-if>
+            </form>
+          </sc-if>
+        </div>
+      </div>
+      <div style="border-top:2px solid #1D1713;background:#1D1713;color:#EEE2C6;padding:14px 24px;display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 24px;font-weight:600;font-size:11px;letter-spacing:.14em;text-transform:uppercase">
+        <span>The LNM Institute Of Information Technology · Jaipur 302031</span>
+        <span style="display:flex;gap:14px"><a href="https://www.instagram.com/desportivos.lnmiit/" target="_blank" rel="noreferrer" style="color:#F2C230">Instagram</a><a href="https://youtu.be/9G0H9GHHCVo" target="_blank" rel="noreferrer" style="color:#F2C230">YouTube</a><a href="mailto:desportivos@lnmiit.ac.in" style="color:#F2C230">Email</a></span>
+      </div>
+    </div>

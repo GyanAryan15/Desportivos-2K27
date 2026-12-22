@@ -1,0 +1,100 @@
+[
+  {
+    "name": "Volleyball",
+    "img": "img/Volleyball_nccdrr.webp",
+    "link": "rulebook/volleyball.pdf",
+    "pages": 2,
+    "kb": 1598
+  },
+  {
+    "name": "Badminton",
+    "img": "img/Badminton_mln78h.webp",
+    "link": "rulebook/badminton.pdf",
+    "pages": 2,
+    "kb": 981
+  },
+  {
+    "name": "Table Tennis",
+    "img": "img/Table_Tennis_qmksmb.webp",
+    "link": "rulebook/table-tennis.pdf",
+    "pages": 2,
+    "kb": 1340
+  },
+  {
+    "name": "Chess",
+    "img": "img/Chess_utpoaq.webp",
+    "link": "rulebook/chess.pdf",
+    "pages": 2,
+    "kb": 1019
+  },
+  {
+    "name": "Kabaddi",
+    "img": "img/Kabaddi_k35hvc.webp",
+    "link": "rulebook/kabaddi.pdf",
+    "pages": 1,
+    "kb": 523
+  },
+  {
+    "name": "Futsal",
+    "img": "img/Futsal_xy5oje.webp",
+    "link": "rulebook/futsal.pdf",
+    "pages": 3,
+    "kb": 1088
+  },
+  {
+    "name": "Football",
+    "img": "img/Football_tsifcj.webp",
+    "link": "rulebook/football.pdf",
+    "pages": 2,
+    "kb": 843
+  },
+  {
+    "name": "Cricket",
+    "img": "img/Cricket_mwofqf.webp",
+    "link": "rulebook/cricket.pdf",
+    "pages": 1,
+    "kb": 597
+  },
+  {
+    "name": "Squash",
+    "img": "img/Squash_ketzhl.webp",
+    "link": "rulebook/squash.pdf",
+    "pages": 2,
+    "kb": 1090
+  },
+  {
+    "name": "Lawn Tennis",
+    "img": "img/Lawn_tennis_ajdr9q.webp",
+    "link": "rulebook/lawn-tennis.pdf",
+    "pages": 2,
+    "kb": 818
+  },
+  {
+    "name": "Basketball",
+    "img": "img/Basketball_dqsmm5.webp",
+    "link": "rulebook/basketball.pdf",
+    "pages": 1,
+    "kb": 425
+  },
+  {
+    "name": "Carrom",
+    "img": "img/carrom_front_zhv3et.webp",
+    "link": "rulebook/carrom.pdf",
+    "pages": 2,
+    "kb": 1278
+  },
+  {
+    "name": "Power Lifting",
+    "img": "img/powerLifitng_front_cgntz3.webp",
+    "link": "rulebook/power-lifting.pdf",
+    "pages": 2,
+    "kb": 1511
+  },
+  {
+    "name": "Shooting",
+    "img": "img/Shooting_front_udb29y.webp",
+    "link": "rulebook/shooting.pdf",
+    "pages": 3,
+    "kb": 483
+  }
+]

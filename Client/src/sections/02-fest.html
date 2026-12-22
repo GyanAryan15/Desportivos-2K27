@@ -1,0 +1,31 @@
+    <div data-board="1" data-screen-label="02 The Fest" style="position:absolute;left:0;top:0;width:{{ bw }}px;container-type:inline-size;pointer-events:auto;background:#F3E9D2;border:8px solid #1D1713">
+      <div style="display:flex;align-items:center;gap:16px;background:#1D1713;color:#EEE2C6;padding:12px 24px;font-weight:600;font-size:13px;letter-spacing:.16em;text-transform:uppercase"><span style="color:#F2C230">Stop 02</span><span>Home straight</span><span style="margin-left:auto;font-family:'Yatra One',cursive;font-size:24px;line-height:1;letter-spacing:0;text-transform:none;color:#F2C230">खेल</span></div>
+      <div style="padding:clamp(20px,3cqw,36px);display:flex;flex-direction:column;gap:24px">
+        <div class="fz-head">
+          <h2 style="margin:0;font-family:'Big Shoulders Display',sans-serif;font-weight:900;font-size:clamp(40px,7.5cqw,104px);line-height:.84;text-transform:uppercase">Enter the <span style="color:#C4321F">arena</span></h2>
+          <div style="display:flex;flex-direction:column;gap:clamp(8px,1.2cqw,14px)">
+            <p class="fz-intro" style="margin:0;font-weight:500;font-size:clamp(12px,1.35cqw,16px);line-height:1.5;text-wrap:pretty">Welcome to DESPORTIVOS, the largest sports fest of Rajasthan, an arena for students from across the country to showcase their talents and facilitate cross-cultural learning experiences. Desportivos’27 spans three days, where academic and technical students remodel into sports fanatics.</p>
+          </div>
+        </div>
+        <div class="fx-grid">
+          <sc-for list="{{ events }}" as="e" hint-placeholder-count="4">
+            <button type="button" class="fx-card" onClick="{{ e.toggle }}" aria-pressed="{{ e.on }}" aria-label="{{ e.name }} — flip card" style="animation-name:{{ e.anim }};animation-delay:{{ e.delay }}">
+              <span class="fx-in" style="--r:{{ e.rot }}">
+                <span class="fx-face fx-front" style="background:{{ e.tint }}">
+                  <img src="{{ e.img }}" alt="" style="mix-blend-mode:{{ e.blend }}">
+                  <span class="fx-shade" style="background:linear-gradient(transparent 30%,{{ e.bg }} 82%)"></span>
+                  <span class="fx-top"><span class="fx-no" style="background:{{ e.bg }};color:{{ e.fg }}">No. {{ e.no }}</span><span class="fx-hi" style="color:#F3E9D2">{{ e.hi }}</span></span>
+                  <span class="fx-name" style="color:{{ e.fa }};text-shadow:{{ e.fsh }}">{{ e.name }}</span>
+                  <span class="fx-turn" style="background:{{ e.fa }};color:{{ e.bg }}" aria-hidden="true">↻</span>
+                </span>
+                <span class="fx-face fx-back" style="background:{{ e.bg }};color:{{ e.fg }}">
+                  <span class="fx-top" style="position:static"><span style="font-weight:700">No. {{ e.no }} · {{ e.name }}</span><span class="fx-hi" style="color:{{ e.accent }}">{{ e.hi }}</span></span>
+                  <span class="fx-lead" style="color:{{ e.accent }}">{{ e.lead }}</span>
+                  <span class="fx-text">{{ e.text }}</span>
+                </span>
+              </span>
+            </button>
+          </sc-for>
+        </div>
+      </div>
+    </div>
