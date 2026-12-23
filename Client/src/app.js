@@ -59,7 +59,7 @@ const postForm = async (urls, body) => {
   }
   throw lastErr || new Error('No endpoint configured');
 };
-const SPORTS = ['Cricket', 'Football', 'Kabaddi', 'Badminton', 'Futsal', 'Lawn Tennis', 'Table Tennis', 'Carrom', 'Squash', 'Chess', 'Volleyball', 'Basketball', 'Powerlifting', 'Shooting', 'Arm Wrestling'];
+const SPORTS = ['Cricket', 'Football', 'Kabaddi', 'Badminton', 'Futsal', 'Lawn Tennis', 'Table Tennis', 'Carrom', 'Squash', 'Chess', 'Volleyball', 'Basketball', 'Powerlifting', 'Arm Wrestling'];
 const ESPORTS = ['BGMI', 'Smash Karts', 'FIFA', 'Real Cricket'];
 const EVENTS = [
   {
@@ -102,7 +102,7 @@ class Component extends DCLogic {
     visited: [Math.max(0, window.location ? stopIndexFromPath(window.location.pathname) : 0)],
     lane: 4,
     medals: (() => { try { return JSON.parse(localStorage.getItem(MKEY) || '[]'); } catch (e) { return []; } })(),
-    toast: '', menu: false, team: 'sports-council', gtab: 'sports', gp: 0, lb: -1, rb: -1,
+    toast: '', menu: false, team: 'sports-council', tmMenu: false, gtab: 'sports', gp: 0, lb: -1, rb: -1,
     form: { ...EMPTY }, sending: false, status: '', indErr: '', indHex: '', indEmail: '', indRetry: null,
     regMode: 'individual', teamForm: { ...EMPTY_LEADER }, teamMembers: [EMPTY_MEMBER()], teamSending: false, teamStatus: '', teamErr: '', teamErrFields: { leader: {}, members: [] }, teamId: '', teamHex: '', teamEmail: '', teamRetry: null
   };
@@ -121,6 +121,7 @@ class Component extends DCLogic {
     this.onKD = e => {
       if (this.state.rb >= 0) { if (e.key === 'Escape') this.setState({ rb: -1 }); if (e.key === 'ArrowRight') this.rbStep(1); if (e.key === 'ArrowLeft') this.rbStep(-1); return; }
       if (this.state.lb >= 0) { if (e.key === 'Escape') this.setState({ lb: -1 }); if (e.key === 'ArrowRight') this.step(1); if (e.key === 'ArrowLeft') this.step(-1); return; }
+      if (this.state.tmMenu && e.key === 'Escape') { this.setState({ tmMenu: false }); return; }
       const tg = e.target && e.target.tagName; if (tg === 'INPUT' || tg === 'SELECT' || tg === 'TEXTAREA') return;
       const k = e.key.toLowerCase();
       if (k === 'w' || e.key === 'ArrowUp') { e.preventDefault(); this.kb.w = 1; } if (k === 's' || e.key === 'ArrowDown') { e.preventDefault(); this.kb.s = 1; } if (e.shiftKey) this.kb.shift = 1;
@@ -135,13 +136,13 @@ class Component extends DCLogic {
     this.onWh = e => {
       if (e.target && e.target.closest) {
         if (e.target.closest('.tm-grid,.tm-chips') && Math.abs(e.deltaX) > Math.abs(e.deltaY)) return;
-        const ml = e.target.closest('.rg-members-list');
+        const ml = e.target.closest('.rg-members-list,.tm-nav');
         if (ml && ml.scrollHeight > ml.clientHeight) { const atTop = ml.scrollTop <= 0 && e.deltaY < 0, atBot = ml.scrollTop + ml.clientHeight >= ml.scrollHeight - 1 && e.deltaY > 0; if (!atTop && !atBot) return; }
       }
       if (this.state.lb >= 0 || this.state.rb >= 0 || this.state.menu || !this.total) return; e.preventDefault(); const d = e.deltaY * (e.deltaMode === 1 ? 18 : e.deltaMode === 2 ? 600 : 1); this.sT += clamp(d, -240, 240) / SPX;
     };
-    this.onTS = e => { this.ty = e.touches[0].clientY; this.tx = e.touches[0].clientX; this.tStrip = !!(e.target && e.target.closest && e.target.closest('.tm-grid,.tm-chips')); this.tList = e.target && e.target.closest ? e.target.closest('.rg-members-list') : null; this.tOrb = e.target && e.target.tagName === 'CANVAS'; };
-    this.onTM = e => { if (this.state.lb >= 0 || this.state.rb >= 0 || this.state.menu || !this.total || this.ty == null) return; const y = e.touches[0].clientY, x = e.touches[0].clientX, dx = x - this.tx, dy = this.ty - y; if (this.tStrip && Math.abs(dx) > Math.abs(dy)) { this.tx = x; this.ty = y; return; } if (this.tList && this.tList.scrollHeight > this.tList.clientHeight && Math.abs(dy) >= Math.abs(dx)) { this.tx = x; this.ty = y; return; } this.tx = x; this.ty = y; if (this.tOrb && Math.abs(dx) > Math.abs(dy) * 1.2) { this.orbY -= dx * 0.008; this.orbHold = performance.now(); } else this.sT += dy * 1.6 / SPX; e.preventDefault(); };
+    this.onTS = e => { this.ty = e.touches[0].clientY; this.tx = e.touches[0].clientX; this.tAxis = null; this.tStrip = !!(e.target && e.target.closest && e.target.closest('.tm-grid,.tm-chips')); this.tList = e.target && e.target.closest ? e.target.closest('.rg-members-list,.tm-nav') : null; this.tOrb = e.target && e.target.tagName === 'CANVAS'; };
+    this.onTM = e => { if (this.state.lb >= 0 || this.state.rb >= 0 || this.state.menu || !this.total || this.ty == null) return; const y = e.touches[0].clientY, x = e.touches[0].clientX, dx = x - this.tx, dy = this.ty - y; if (this.tStrip) { if (!this.tAxis && (Math.abs(dx) > 4 || Math.abs(dy) > 4)) this.tAxis = Math.abs(dx) >= Math.abs(dy) ? 'x' : 'y'; if (this.tAxis === 'x' || (!this.tAxis && Math.abs(dx) > Math.abs(dy))) { this.tx = x; this.ty = y; return; } } if (this.tList && this.tList.scrollHeight > this.tList.clientHeight && Math.abs(dy) >= Math.abs(dx)) { this.tx = x; this.ty = y; return; } this.tx = x; this.ty = y; if (this.tOrb && Math.abs(dx) > Math.abs(dy) * 1.2) { this.orbY -= dx * 0.008; this.orbHold = performance.now(); } else this.sT += dy * 1.6 / SPX; e.preventDefault(); };
     // drag the scene (or right-drag anywhere) to swing the camera 360° around the runner; double-click to reset
     this.orbY = 0; this.orbP = 0;
     this.onPD = e => { if (e.pointerType === 'touch' || this.state.lb >= 0 || this.state.rb >= 0) return; const cv = e.target && e.target.tagName === 'CANVAS'; if (!((e.button === 0 && cv) || e.button === 2)) return; this.drag = { x: e.clientX, y: e.clientY, moved: 0 }; document.body.style.cursor = 'grabbing'; document.body.style.userSelect = 'none'; if (cv) e.preventDefault(); };
@@ -1000,7 +1001,7 @@ class Component extends DCLogic {
     return idx;
   }
   jump(i, opt) {
-    this.setState({ menu: false });
+    this.setState({ menu: false, tmMenu: false });
     const idx = clamp(i, 0, STOPS.length - 1);
     const o = opt || {};
     this.jumpTarget = idx;
@@ -1342,7 +1343,7 @@ class Component extends DCLogic {
     const galleryTabs = GTABS.map(([id, name]) => { const on = s.gtab === id; return { name, on, tone: GT[id], count: (D.gallery[id] || []).length, bg: on ? GT[id] : 'transparent', fg: on ? (id === 'food' ? '#1D1713' : '#F3E9D2') : '#EEE2C6', pick: () => this.setState({ gtab: id, gp: 0 }) }; });
     const cat = D.team.find(c => c.id === s.team) || D.team[0] || { members: [], footer: [] };
     const TM_BG = ['#F2C230', '#E8D6B0', '#F0B9A8', '#BFD3E6', '#CFE0B4', '#E6C8E8'];
-    const teamTabs = D.team.map(c => { const on = s.team === c.id; return { label: c.label, icon: c.icon, on, bg: on ? '#1D1713' : '#F3E9D2', fg: on ? '#F2C230' : '#1D1713', ibg: on ? 'transparent' : '#F2C230', pick: () => this.setState({ team: c.id }) }; });
+    const teamTabs = D.team.map(c => { const on = s.team === c.id; return { label: c.label, icon: c.icon, on, bg: on ? '#1D1713' : '#F3E9D2', fg: on ? '#F2C230' : '#1D1713', ibg: on ? 'transparent' : '#F2C230', pick: () => { this.setState({ team: c.id, tmMenu: false }); const g = document.querySelector('[data-board="7"] .tm-grid'); if (g) g.scrollLeft = 0; } }; });
     const tmIdx = Math.max(0, D.team.findIndex(c => c.id === cat.id));
     const f = s.form, sportOpts = f.domain === 'Sports' ? SPORTS : f.domain === 'Esports' ? ESPORTS : [];
     const textFields = [['name', 'Name', 'text', 'Full name'], ['phone', 'Phone Number', 'tel', '+91'], ['college', 'College Name', 'text', 'Institute'], ['email', 'Email-ID', 'email', 'you@college.edu']].map(([name, label, type, ph]) => ({ name, label, type, ph, value: f[name] }));
@@ -1405,7 +1406,12 @@ class Component extends DCLogic {
       rules: D.rules.map((r, i) => ({ ...r, no: pad(i + 1), pageTxt: (r.pages || 1) + (r.pages === 1 ? ' page' : ' pages'), open: () => this.setState({ rb: i }) })),
       ...(() => { const r = D.rules[s.rb]; if (!r) return { rbOpen: false, rbPages: [] }; const slug = (r.link.match(/([^/]+)\.pdf$/) || [])[1] || ''; return { rbOpen: true, rbNo: pad(s.rb + 1), rbName: r.name, rbPg: (r.pages || 1) + (r.pages === 1 ? ' page' : ' pages'), rbLink: r.link, rbFile: 'Desportivos ' + r.name + ' rulebook.pdf', rbPages: (RB_PAGES[slug] || []).map((src, k) => ({ src, alt: r.name + ' rulebook, page ' + (k + 1) })) }; })(),
       closeRb: () => this.setState({ rb: -1 }), prevRb: () => this.rbStep(-1), nextRb: () => this.rbStep(1), rulesCount: SPORTS.length, sponsors: D.sponsors.map((x, i) => { const miss = !x.logo; return { ...x, logo: miss ? '' : x.logo, soon: miss, no: String(i + 1).padStart(2, '0'), cls: miss ? 'soon' : /chetak/.test(x.logo || '') ? 'dk' : '' }; }),
-      teamTabs, teamLoop: (() => { const L = cat.members.map((m, i) => { const lead = /HEAD|SECRETARY|PRESIDENT|LEAD|CAPTAIN/i.test(m.role || ''); return { ...m, cls: lead ? 'is-lead' : '', bg: TM_BG[(i + tmIdx) % TM_BG.length], delay: '0s' }; }); return cat.members.length > 3 ? L.concat(L) : L; })(),
+      teamTabs, teamLoop: (() => { const L = cat.members.map((m, i) => { const lead = /HEAD|SECRETARY|PRESIDENT|LEAD|CAPTAIN/i.test(m.role || ''); return { ...m, cls: lead ? 'is-lead' : '', bg: TM_BG[(i + tmIdx) % TM_BG.length], delay: '0s' }; }); return cat.members.length > 3 ? L.concat(L.map(x => ({ ...x, cls: (x.cls ? x.cls + ' ' : '') + 'is-dup' }))) : L; })(),
+      tmMenuOpen: !!s.tmMenu, tmMenuCls: s.tmMenu ? 'is-open' : '',
+      tmMenuAria: (s.tmMenu ? 'Close' : 'Open') + ' team domains menu (current: ' + (cat.label || '') + ')',
+      toggleTmMenu: () => this.setState(x => ({ tmMenu: !x.tmMenu })), closeTmMenu: () => this.setState({ tmMenu: false }),
+      tmHasCards: ['fest-heads', 'sports-council'].includes(cat.id) && cat.members.length > 1,
+      tmSwipeCls: cat.members.length > 2 ? 'is-multi' : 'is-pair',
       tmIcon: cat.icon || '', tmMove: cat.members.length > 3 ? 'tm-move' : '', tmDur: (cat.members.length * 3.2).toFixed(1) + 's', tmLabel: cat.label || '', tmNo: pad(tmIdx + 1), tmDeptCount: pad(D.team.length), tmRevealed: ['fest-heads', 'sports-council'].includes(cat.id), tmHidden: !['fest-heads', 'sports-council'].includes(cat.id),
       textFields, selectFields, onField: this.onField, submit: this.submit, sending: s.sending, submitLabel: s.sending ? 'Sending…' : 'Submit registration',
       statusMsg, statusColor,

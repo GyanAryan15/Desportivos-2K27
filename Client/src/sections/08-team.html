@@ -5,14 +5,27 @@
           <h2 class="tm-h">Our <span>team</span></h2>
         </div>
         <div class="tm-body">
-          <nav class="tm-nav" aria-label="Departments">
-            <sc-for list="{{ teamTabs }}" as="t" hint-placeholder-count="8">
-              <button type="button" class="tm-tab" onClick="{{ t.pick }}" aria-pressed="{{ t.on }}" style="background:{{ t.bg }};color:{{ t.fg }}">
-                <span class="tm-ico" style="background:{{ t.ibg }}"><img src="{{ t.icon }}" alt=""></span>
-                <span class="tm-tl">{{ t.label }}</span>
-              </button>
-            </sc-for>
-          </nav>
+          <div class="tm-nav-wrap {{ tmMenuCls }}">
+            <button type="button" class="tm-mbtn" onClick="{{ toggleTmMenu }}" aria-expanded="{{ tmMenuOpen }}" aria-controls="tm-domain-list" aria-label="{{ tmMenuAria }}">
+              <span class="tm-mbtn-ico" aria-hidden="true"><i></i><i></i><i></i></span>
+              <span class="tm-mbtn-cur">
+                <span class="tm-mbtn-k">Domain {{ tmNo }}/{{ tmDeptCount }}</span>
+                <span class="tm-mbtn-l">{{ tmLabel }}</span>
+              </span>
+              <span class="tm-mbtn-chev" aria-hidden="true">▾</span>
+            </button>
+            <sc-if value="{{ tmMenuOpen }}" hint-placeholder-val="{{ false }}">
+              <div class="tm-mback" onClick="{{ closeTmMenu }}" aria-hidden="true"></div>
+            </sc-if>
+            <nav id="tm-domain-list" class="tm-nav" aria-label="Departments">
+              <sc-for list="{{ teamTabs }}" as="t" hint-placeholder-count="8">
+                <button type="button" class="tm-tab" onClick="{{ t.pick }}" aria-pressed="{{ t.on }}" style="background:{{ t.bg }};color:{{ t.fg }}">
+                  <span class="tm-ico" style="background:{{ t.ibg }}"><img src="{{ t.icon }}" alt=""></span>
+                  <span class="tm-tl">{{ t.label }}</span>
+                </button>
+              </sc-for>
+            </nav>
+          </div>
           <section class="tm-panel" aria-live="polite">
             <div class="tm-ph">
               <span class="tm-pico"><img src="{{ tmIcon }}" alt=""></span>
@@ -42,6 +55,9 @@
                 </sc-for>
                 </div>
               </div>
+              <sc-if value="{{ tmHasCards }}" hint-placeholder-val="{{ false }}">
+                <p class="tm-swipe-hint {{ tmSwipeCls }}" aria-hidden="true"><span>Swipe to view all</span><i>← →</i></p>
+              </sc-if>
             </sc-if>
             <sc-if value="{{ tmHidden }}" hint-placeholder-val="{{ false }}">
               <div class="tm-soon" role="status" aria-label="{{ tmLabel }} revealing soon">
