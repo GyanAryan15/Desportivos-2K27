@@ -154,6 +154,58 @@ class Component extends DCLogic {
     window.addEventListener('pointerdown', this.onPD); window.addEventListener('pointermove', this.onPM); window.addEventListener('pointerup', this.onPU); window.addEventListener('pointercancel', this.onPU); window.addEventListener('contextmenu', this.onCM); window.addEventListener('dblclick', this.onDC);
     window.addEventListener('wheel', this.onWh, { passive: false }); window.addEventListener('touchstart', this.onTS, { passive: true }); window.addEventListener('touchmove', this.onTM, { passive: false });
     window.addEventListener('keydown', this.onKD); window.addEventListener('keyup', this.onKU); window.addEventListener('resize', this.onR); window.addEventListener('popstate', this.onPop);
+    // Custom retro racing cursor (desktop fine-pointer only)
+    const fineMq = window.matchMedia && window.matchMedia('(hover: hover) and (pointer: fine)');
+    if (fineMq && fineMq.matches) {
+      const cur = document.createElement('div');
+      cur.id = 'dcur'; cur.setAttribute('aria-hidden', 'true'); cur.dataset.cur = '';
+      cur.innerHTML =
+        '<svg class="dcur-def" viewBox="0 0 22 24" fill="none" xmlns="http://www.w3.org/2000/svg">' +
+          '<path d="M2 1.5L19.5 11.2L11.2 13L7.2 21.5L2 1.5Z" fill="#1D1713" stroke="#F2C230" stroke-width="1.8" stroke-linejoin="round"/>' +
+          '<path d="M5.4 6.1L12.6 10.6L8.7 11.6L5.4 6.1Z" fill="#F2C230"/>' +
+        '</svg>' +
+        '<svg class="dcur-btn" viewBox="0 0 24 26" fill="none" xmlns="http://www.w3.org/2000/svg">' +
+          '<path d="M2 1.5L21.5 12L12.2 14L8.2 23.5L2 1.5Z" fill="#F2C230" stroke="#1D1713" stroke-width="2" stroke-linejoin="round"/>' +
+          '<path d="M6.2 6.8L14.3 11.4L9.9 12.4L6.2 6.8Z" fill="#1D1713"/>' +
+        '</svg>' +
+        '<span class="dcur-ring"></span>';
+      document.body.appendChild(cur);
+      document.documentElement.classList.add('has-dcur');
+      this.curEl = cur; this.curX = -100; this.curY = -100; this.curRaf = 0;
+      const setCurMode = el => {
+        if (!el || !el.closest) { cur.dataset.cur = ''; cur.classList.remove('is-text'); return; }
+        if (el.closest('input:not([type="button"]):not([type="submit"]):not([type="checkbox"]):not([type="radio"]),textarea')) {
+          cur.dataset.cur = ''; cur.classList.add('is-text'); return;
+        }
+        cur.classList.remove('is-text');
+        if (el.closest('.tm-ig,.tm-ph-link,.oc-ico,.oc-ph')) { cur.dataset.cur = 'btn'; return; }
+        if (el.closest('.fx-card,.pa-card,.ga-tile,.tm-card')) { cur.dataset.cur = 'card'; return; }
+        if (el.closest('button:not(:disabled),a[href],select:not(:disabled),[role="button"],[role="tab"]')) { cur.dataset.cur = 'btn'; return; }
+        cur.dataset.cur = '';
+      };
+      this.onCurMove = e => {
+        if (e.pointerType === 'touch') { cur.classList.remove('is-vis'); return; }
+        this.curX = e.clientX; this.curY = e.clientY;
+        cur.style.transform = 'translate3d(' + e.clientX + 'px,' + e.clientY + 'px,0)';
+        cur.classList.add('is-vis');
+        setCurMode(e.target);
+      };
+      this.onCurDown = e => { if (e.pointerType !== 'touch') cur.classList.add('is-down'); };
+      this.onCurUp = () => cur.classList.remove('is-down');
+      this.onCurLeave = e => { if (!e.relatedTarget) cur.classList.remove('is-vis'); };
+      this.onCurBlur = () => cur.classList.remove('is-vis', 'is-down');
+      this.onCurWheel = () => {
+        if (this.curRaf || !cur.classList.contains('is-vis')) return;
+        this.curRaf = requestAnimationFrame(() => { this.curRaf = 0; setCurMode(document.elementFromPoint(this.curX, this.curY)); });
+      };
+      window.addEventListener('pointermove', this.onCurMove, { passive: true });
+      window.addEventListener('pointerdown', this.onCurDown, { passive: true });
+      window.addEventListener('pointerup', this.onCurUp, { passive: true });
+      window.addEventListener('pointercancel', this.onCurUp, { passive: true });
+      window.addEventListener('wheel', this.onCurWheel, { passive: true });
+      document.addEventListener('mouseout', this.onCurLeave, { passive: true });
+      window.addEventListener('blur', this.onCurBlur, { passive: true });
+    }
     let n = 0; while (!window.DESPO_DATA && n++ < 80) await new Promise(r => setTimeout(r, 100));
     this.forceUpdate();
     try { this.T = await import((window.DESPO_CONFIG && window.DESPO_CONFIG.threeUrl) || 'https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js'); }
@@ -164,6 +216,19 @@ class Component extends DCLogic {
   componentWillUnmount() {
     this.dead = true; clearInterval(this.t1); clearInterval(this.pt); clearTimeout(this.ldX); cancelAnimationFrame(this.raf); clearTimeout(this.toastT); clearTimeout(this.layT);
     window.removeEventListener('wheel', this.onWh); window.removeEventListener('touchstart', this.onTS); window.removeEventListener('touchmove', this.onTM); window.removeEventListener('keydown', this.onKD); window.removeEventListener('keyup', this.onKU); window.removeEventListener('resize', this.onR); window.removeEventListener('popstate', this.onPop); window.removeEventListener('pointerdown', this.onPD); window.removeEventListener('pointermove', this.onPM); window.removeEventListener('pointerup', this.onPU); window.removeEventListener('pointercancel', this.onPU); window.removeEventListener('contextmenu', this.onCM); window.removeEventListener('dblclick', this.onDC);
+    if (this.curEl) {
+      cancelAnimationFrame(this.curRaf);
+      window.removeEventListener('pointermove', this.onCurMove);
+      window.removeEventListener('pointerdown', this.onCurDown);
+      window.removeEventListener('pointerup', this.onCurUp);
+      window.removeEventListener('pointercancel', this.onCurUp);
+      window.removeEventListener('wheel', this.onCurWheel);
+      document.removeEventListener('mouseout', this.onCurLeave);
+      window.removeEventListener('blur', this.onCurBlur);
+      document.documentElement.classList.remove('has-dcur');
+      this.curEl.remove();
+      this.curEl = null;
+    }
     if (this.ro) this.ro.disconnect();
     if (this.r3) { this.r3.dispose(); this.r3.domElement.remove(); } if (this.r4) { this.r4.dispose(); this.r4.domElement.remove(); }
   }
